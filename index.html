@@ -116,6 +116,12 @@ section{position:relative}
 .play:hover span{transform:scale(1.08);background:rgba(255,255,255,.22)}
 .play svg{width:30px;height:30px;margin-left:5px}
 .player.on .play{opacity:0;pointer-events:none}
+.lbx{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(5,5,8,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s}
+.lbx.on{opacity:1;pointer-events:auto}
+.lbx video{height:min(88vh,calc(92vw*16/9));aspect-ratio:9/16;width:auto;max-width:92vw;border-radius:28px;background:#000;object-fit:contain;box-shadow:0 0 0 1px var(--line),0 60px 120px -40px rgba(255,106,77,.45);transform:scale(.94);transition:transform .45s var(--spring)}
+.lbx.on video{transform:none}
+.lbx .x{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+video:fullscreen{object-fit:contain!important}video:-webkit-full-screen{object-fit:contain!important}
 .howto{padding:clamp(80px,12vw,150px) 0}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px;margin-top:clamp(36px,5vw,60px)}
 .hv{display:flex;flex-direction:column;gap:14px}
@@ -504,13 +510,11 @@ footer a{color:var(--mute)}
       <div class="hgrid">
         <article class="hv rv">
           <div class="player hvp">
-            <video playsinline preload="none" poster="video/howto-apply-preset.jpg" controls aria-label="How to apply a preset">
-              <source src="video/howto-apply-preset.mp4" type="video/mp4">
-            </video>
+            <video playsinline preload="none" muted poster="video/howto-apply-preset.jpg" data-src="video/howto-apply-preset.mp4" aria-label="How to apply a preset"></video>
             <button class="play" type="button" aria-label="Play: how to apply a preset"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="#fff"/></svg></span></button>
           </div>
           <h3>How to apply a preset</h3>
-          <p>Add a photo, try Berlin and New York, drag to compare, then save it to your Photos. 35 seconds.</p>
+          <p>Add a photo, try Berlin and New York, drag to compare, then save it to your Photos. 33 seconds.</p>
           <div class="vmeta"><a href="video/howto-apply-preset.mp4" download>Download 9:16</a></div>
         </article>
         <article class="hv soon rv" style="--d:.1s"><div class="player">Coming soon</div><h3>How to match a master look</h3><p>Copy the colours of one photo onto the rest.</p></article>
@@ -518,6 +522,8 @@ footer a{color:var(--mute)}
       </div>
     </div>
   </section>
+
+  <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="How-to video"><button class="x" type="button" aria-label="Close video">✕</button><video playsinline controls controlslist="nofullscreen"></video></div>
 
   <!-- CTA -->
   <section class="cta" aria-labelledby="ctah">
@@ -588,7 +594,10 @@ $$('.seg').forEach(s=>{if(s.querySelector('.pill')){pill(s);addEventListener('re
 function press(seg,btn){seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn));pill(seg)}
 
 /* film */
-document.querySelectorAll('.hvp').forEach(p=>{const v=p.querySelector('video');p.querySelector('.play').addEventListener('click',()=>{v.play();p.classList.add('on')})});
+{const lb=document.getElementById('lbx'),lv=lb.querySelector('video');
+const shut=()=>{lv.pause();lb.classList.remove('on');document.body.style.overflow=''};
+document.querySelectorAll('.hvp').forEach(p=>{const v=p.querySelector('video');p.querySelector('.play').addEventListener('click',()=>{lv.poster=v.poster;lv.src=v.dataset.src;lb.classList.add('on');document.body.style.overflow='hidden';lv.play().catch(()=>{})})});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('x'))shut()});addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))shut()})}
 const vid=$('#vid'),player=$('#player');
 $('#play').addEventListener('click',()=>{vid.play();player.classList.add('on')});
 vid.addEventListener('play',()=>player.classList.add('on'));
