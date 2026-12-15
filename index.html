@@ -116,6 +116,15 @@ section{position:relative}
 .play:hover span{transform:scale(1.08);background:rgba(255,255,255,.22)}
 .play svg{width:30px;height:30px;margin-left:5px}
 .player.on .play{opacity:0;pointer-events:none}
+.howto{padding:clamp(80px,12vw,150px) 0}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px;margin-top:clamp(36px,5vw,60px)}
+.hv{display:flex;flex-direction:column;gap:14px}
+.hv .player{width:100%;aspect-ratio:9/16;border-radius:28px}
+.hv h3{font-size:22px;letter-spacing:-.02em}
+.hv p{color:var(--mute);font-size:15px;line-height:1.5;margin:0}
+.hv .vmeta{justify-content:flex-start;margin-top:2px}
+.hv.soon .player{display:grid;place-items:center;background:linear-gradient(160deg,#16161b,#0c0c10);text-align:center;color:var(--mute);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.hv.soon h3{color:var(--mute)}
 .vmeta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .vmeta a{font-size:14px;color:var(--mute);text-decoration:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line)}
 .vmeta a:hover{color:var(--ink);border-color:var(--line2)}
@@ -325,6 +334,7 @@ footer a{color:var(--mute)}
   <a class="l" href="#problem">The problem</a>
   <a class="l" href="#compare">Compare</a>
   <a class="l" href="#features">Features</a>
+  <a class="l" href="#howto">How to</a>
   <a class="btn pri sm mag" href="https://matchthevibes.vercel.app" target="_blank" rel="noopener">Open the tool <span class="arr">→</span></a>
 </nav>
 
@@ -484,6 +494,31 @@ footer a{color:var(--mute)}
     </div>
   </section>
 
+  <!-- HOW-TO VIDEOS -->
+  <section class="howto" id="howto" aria-labelledby="howtoh">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow rv">How-to videos</span>
+        <h2 id="howtoh" class="split" data-split>Learn it in <span class="grad">under a minute.</span></h2>
+      </div>
+      <div class="hgrid">
+        <article class="hv rv">
+          <div class="player hvp">
+            <video playsinline preload="none" poster="video/howto-apply-preset.jpg" controls aria-label="How to apply a preset">
+              <source src="video/howto-apply-preset.mp4" type="video/mp4">
+            </video>
+            <button class="play" type="button" aria-label="Play: how to apply a preset"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="#fff"/></svg></span></button>
+          </div>
+          <h3>How to apply a preset</h3>
+          <p>Add a photo, try Berlin and New York, drag to compare, then save it to your Photos. 35 seconds.</p>
+          <div class="vmeta"><a href="video/howto-apply-preset.mp4" download>Download 9:16</a></div>
+        </article>
+        <article class="hv soon rv" style="--d:.1s"><div class="player">Coming soon</div><h3>How to match a master look</h3><p>Copy the colours of one photo onto the rest.</p></article>
+        <article class="hv soon rv" style="--d:.2s"><div class="player">Coming soon</div><h3>How to make your own preset</h3><p>Build a recipe, fill it from a screenshot, or add a LUT.</p></article>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="cta" aria-labelledby="ctah">
     <div class="ring" aria-hidden="true"></div>
@@ -553,6 +588,7 @@ $$('.seg').forEach(s=>{if(s.querySelector('.pill')){pill(s);addEventListener('re
 function press(seg,btn){seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn));pill(seg)}
 
 /* film */
+document.querySelectorAll('.hvp').forEach(p=>{const v=p.querySelector('video');p.querySelector('.play').addEventListener('click',()=>{v.play();p.classList.add('on')})});
 const vid=$('#vid'),player=$('#player');
 $('#play').addEventListener('click',()=>{vid.play();player.classList.add('on')});
 vid.addEventListener('play',()=>player.classList.add('on'));
