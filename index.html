@@ -445,7 +445,7 @@ footer a{color:var(--mute)}
           <div class="dcount" aria-hidden="true"><b id="dnum">01</b><span> / 06</span></div>
           <div class="dslides" aria-live="polite">
             <div class="dt" data-i="0"><span class="k">Match Master Look</span><h3 class="dsplit">Pick one photo you love. <span class="grad">The rest follow it.</span></h3><p>Optional. Its brightness, contrast and white balance become the target, and each photo moves exactly as far as it needs to. Skin tones stay natural.</p></div>
-            <div class="dt" data-i="1"><span class="k">Presets</span><h3 class="dsplit">Oslo to New York, <span class="grad">in one tap.</span></h3><p>Five city looks, twelve film looks like Kodak Gold, Portra and Noir, and your own presets, all in one row. Dial any of them from 0 to 100%.</p></div>
+            <div class="dt" data-i="1"><span class="k">Presets</span><h3 class="dsplit">Oslo to New York, <span class="grad">in one tap.</span></h3><p>Seventeen city presets, from Oslo to Havana, plus your own recipes and LUTs, all in one row. Dial any of them from 0 to 100%.</p></div>
             <div class="dt" data-i="2"><span class="k">Your own presets</span><h3 class="dsplit">Snap a recipe. <span class="grad">It fills itself in.</span></h3><p>Tap + New preset and upload a screenshot of a Ricoh-style recipe card. Every setting it lists is filled in and anything missing is left alone. Or set them by hand, name it and save.</p></div>
             <div class="dt" data-i="3"><span class="k">LUTs</span><h3 class="dsplit">Bring your own <span class="grad">.cube LUTs.</span></h3><p>Import one or several at once from Lightroom, Premiere or DaVinci Resolve. They become presets and stay saved on your device.</p></div>
             <div class="dt" data-i="4"><span class="k">Batch</span><h3 class="dsplit">All photos, <span class="grad">or just this one.</span></h3><p>Apply a look to the whole series, or single out one photo that needs something different.</p></div>
@@ -606,7 +606,7 @@ $$('.plot').forEach(el=>{io.observe(el);const p=plots[+el.dataset.j],pos=v=>clam
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>place(lb,p.b),500)}}),{threshold:.5}).observe(el)});
 
 /* deck: pinned frame, scenes change with scroll */
-const CITIES=[['Oslo','img/pr-oslo.jpg'],['Berlin','img/pr-berlin.jpg'],['New York','img/pr-newyork.jpg'],['Kodak Gold','img/pr-gold.jpg'],['Portra','img/pr-portra.jpg'],['Noir','img/pr-noir.jpg']];CITIES.forEach(([,u])=>{const i=new Image();i.src=u});
+const CITIES=[['Oslo','img/pr-oslo.jpg'],['Berlin','img/pr-berlin.jpg'],['New York','img/pr-newyork.jpg'],['Los Angeles','img/pr-gold.jpg'],['Lisbon','img/pr-portra.jpg'],['Chicago','img/pr-noir.jpg']];CITIES.forEach(([,u])=>{const i=new Image();i.src=u});
 $('#citybar').innerHTML=CITIES.map(([n])=>`<span>${n}</span>`).join('');
 $('#bgrid').innerHTML=N.map(n=>`<div><img src="img/p${n}-after.jpg" alt="" loading="lazy"></div>`).join('');
 $('#sgrid').innerHTML=N.map(n=>`<img src="img/p${n}-after.jpg" alt="" loading="lazy">`).join('');
