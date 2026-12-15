@@ -236,7 +236,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .rcard div{display:flex;justify-content:space-between;padding:10px 14px;border-top:1px solid var(--line)}
 .rcard .rh{border:0;font-weight:800;font-size:15px}.rcard .rh span{color:var(--acc2);font-size:12px}
 .rcard span{color:var(--mute)}
-.s3 .lut{filter:contrast(1.2) saturate(1.3) hue-rotate(-14deg) sepia(.18);opacity:0}
+.s3 .lut{opacity:0}
 .s3.on .lut{animation:fadein .9s var(--ease) 1.2s forwards}
 @keyframes fadein{to{opacity:1}}
 .cubef{position:absolute;left:50%;top:50%;width:120px;height:146px;margin:-73px 0 0 -60px;border-radius:18px;display:grid;place-content:center;text-align:center;font-weight:800;font-size:26px;color:var(--acc);background:rgba(16,16,20,.85);border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);opacity:0}
@@ -444,12 +444,12 @@ footer a{color:var(--mute)}
         <div class="dtext">
           <div class="dcount" aria-hidden="true"><b id="dnum">01</b><span> / 06</span></div>
           <div class="dslides" aria-live="polite">
-            <div class="dt" data-i="0"><span class="k">Master look</span><h3 class="dsplit">Pick one photo you love. <span class="grad">The rest follow it.</span></h3><p>Brightness, contrast, white balance, saturation and the key colours of your master become the target. Each photo moves exactly as far as it needs to.</p></div>
-            <div class="dt" data-i="1"><span class="k">12 city looks</span><h3 class="dsplit">Havana to New York, <span class="grad">in one tap.</span></h3><p>Add a look on top of your match, then dial its strength from 0 to 100%.</p></div>
-            <div class="dt" data-i="2"><span class="k">Film recipes</span><h3 class="dsplit">Your Fujifilm- and Ricoh-style <span class="grad">recipes.</span></h3><p>Type the settings in, or snap a recipe card and let the app fill them in. Live preview while you tweak.</p></div>
-            <div class="dt" data-i="3"><span class="k">LUTs</span><h3 class="dsplit">Bring your own <span class="grad">.cube LUTs.</span></h3><p>Drop them in and use them like any other look.</p></div>
+            <div class="dt" data-i="0"><span class="k">Match Master Look</span><h3 class="dsplit">Pick one photo you love. <span class="grad">The rest follow it.</span></h3><p>Optional. Its brightness, contrast and white balance become the target, and each photo moves exactly as far as it needs to. Skin tones stay natural.</p></div>
+            <div class="dt" data-i="1"><span class="k">Presets</span><h3 class="dsplit">Oslo to New York, <span class="grad">in one tap.</span></h3><p>Five city looks, twelve film looks like Kodak Gold, Portra and Noir, and your own presets, all in one row. Dial any of them from 0 to 100%.</p></div>
+            <div class="dt" data-i="2"><span class="k">Your own presets</span><h3 class="dsplit">Snap a recipe. <span class="grad">It fills itself in.</span></h3><p>Tap + New preset and upload a screenshot of a Ricoh-style recipe card. Every setting it lists is filled in and anything missing is left alone. Or set them by hand, name it and save.</p></div>
+            <div class="dt" data-i="3"><span class="k">LUTs</span><h3 class="dsplit">Bring your own <span class="grad">.cube LUTs.</span></h3><p>Import one or several at once from Lightroom, Premiere or DaVinci Resolve. They become presets and stay saved on your device.</p></div>
             <div class="dt" data-i="4"><span class="k">Batch</span><h3 class="dsplit">All photos, <span class="grad">or just this one.</span></h3><p>Apply a look to the whole series, or single out one photo that needs something different.</p></div>
-            <div class="dt" data-i="5"><span class="k">Export</span><h3 class="dsplit">Save to Photos <span class="grad">in one tap.</span></h3><p>Full size, straight to your camera roll on iPhone and Android, or one .zip on desktop. Your photos never leave your device.</p></div>
+            <div class="dt" data-i="5"><span class="k">Export</span><h3 class="dsplit">Straight to your <span class="grad">camera roll.</span></h3><p>On iPhone and Android, tap once to prepare the photos and again to save them all to Photos. One .zip on desktop. Your photos never leave your device.</p></div>
           </div>
           <div class="dprog" aria-hidden="true"><i id="dbar"></i></div>
         </div>
@@ -457,11 +457,11 @@ footer a{color:var(--mute)}
           <div class="chrome"><i></i><i></i><i></i><span>matchthevibes.vercel.app</span></div>
           <div class="dscr">
             <div class="sc s0"><img src="img/p1-before.jpg" alt="" loading="lazy"><img class="aft" src="img/p1-after.jpg" alt="" loading="lazy"><div class="mchip"><img src="img/master.jpg" alt=""><div><b>Master look</b><span class="mpal"><i style="background:#15201d"></i><i style="background:#ba7f75"></i><i style="background:#564d49"></i><i style="background:#372d20"></i><i style="background:#e3b69c"></i></span></div></div></div>
-            <div class="sc s1"><img id="cityimg" src="img/p3-after.jpg" alt="" loading="lazy"><div class="citybar" id="citybar"></div></div>
-            <div class="sc s2"><img src="img/p5-after.jpg" alt="" loading="lazy" style="filter:contrast(1.12) saturate(.82) sepia(.14)"><div class="rcard"><div class="rh">Coastal Chrome <span>Recipe</span></div><div><span>Base look</span>Classic negative</div><div><span>Highlights</span>−1</div><div><span>Shadows</span>+1</div><div><span>White balance</span>R+2 B−4</div><div><span>Grain</span>Weak, small</div></div></div>
-            <div class="sc s3"><img src="img/p2-after.jpg" alt="" loading="lazy"><img class="lut" src="img/p2-after.jpg" alt="" loading="lazy"><div class="cubef">LUT<small>coast-teal.cube</small></div></div>
+            <div class="sc s1"><img id="cityimg" src="img/pr-oslo.jpg" alt="" loading="lazy"><div class="citybar" id="citybar"></div></div>
+            <div class="sc s2"><img src="img/pr-reggie-p5.jpg" alt="" loading="lazy"><div class="rcard"><div class="rh">Reggie’s Color Negative <span>Filled from photo</span></div><div><span>Base look</span>Negative film</div><div><span>Saturation</span>+2</div><div><span>Contrast</span>+3</div><div><span>Highlight contrast</span>−4</div><div><span>WB A/B</span>A6</div></div></div>
+            <div class="sc s3"><img src="img/p2-after.jpg" alt="" loading="lazy"><img class="lut" src="img/pr-cine-p2.jpg" alt="" loading="lazy"><div class="cubef">LUT<small>teal-orange.cube</small></div></div>
             <div class="sc s4"><div class="bseg"><span id="ball">All photos</span><span id="bone">This photo</span></div><div class="bgrid" id="bgrid"></div></div>
-            <div class="sc s5"><div class="sgrid" id="sgrid"></div><div class="sbtn">Save to Photos (6)</div><div class="sheet"><i></i><small>6 Photos</small><b>Save 6 Images <span>⤓</span></b><em>Save to Files</em></div></div>
+            <div class="sc s5"><div class="sgrid" id="sgrid"></div><div class="sbtn">Tap to save 6 to Photos</div><div class="sheet"><i></i><small>6 Photos</small><b>Save 6 Images <span>⤓</span></b><em>Save to Files</em></div></div>
           </div>
         </div>
         <div class="ddots" id="ddots" role="group" aria-label="Jump to a feature"></div>
@@ -477,9 +477,9 @@ footer a{color:var(--mute)}
         <h2 id="howh" class="split" data-split>Three steps. <span class="grad">No learning curve.</span></h2>
       </div>
       <div class="steps">
-        <div class="step rv"><h3>Choose a look</h3><p>Add a master photo, pick a city look or a film recipe. Or all three.</p><span class="ghost" aria-hidden="true">1</span></div>
+        <div class="step rv"><h3>Choose a look</h3><p>Pick a preset, add a master photo, or both. Make your own preset from a recipe or a LUT.</p><span class="ghost" aria-hidden="true">1</span></div>
         <div class="step rv" style="--d:.1s"><h3>Add your photos</h3><p>As many as you like. Each one is matched to the target, not just shifted by the same amount.</p><span class="ghost" aria-hidden="true">2</span></div>
-        <div class="step rv" style="--d:.2s"><h3>Export</h3><p>Save straight to Photos, as separate files, or as one .zip. Full size.</p><span class="ghost" aria-hidden="true">3</span></div>
+        <div class="step rv" style="--d:.2s"><h3>Export</h3><p>Save straight to Photos on your phone, or as one .zip on desktop. Full size.</p><span class="ghost" aria-hidden="true">3</span></div>
       </div>
     </div>
   </section>
@@ -592,7 +592,7 @@ $$('#thumbs button').forEach(b=>b.addEventListener('click',()=>{$$('#thumbs butt
 new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!reduce){o.disconnect();let t=0;const go=()=>{t+=.012;setX(50+Math.sin(t*Math.PI*2)*30*(1-t));if(t<1)requestAnimationFrame(go);else setX(50)};setTimeout(go,500)}}),{threshold:.6}).observe(cmp);
 
 /* proof plots: real measurements (Lab L* lightness, chroma) of the six photos */
-const M={L0:[49.2,80.3,61.5,44.7,48.7,72.4],L1:[36.0,41.5,38.0,34.6,35.0,40.0],C0:[22.1,10.7,22.8,8.8,7.6,15.7],C1:[13.5,9.1,12.9,12.5,12.1,13.7]};
+const M={L0:[49.2,80.3,61.4,44.7,48.6,72.3],L1:[33.5,30.6,36.4,34.6,34.8,33.5],C0:[22.0,10.7,22.8,8.7,7.6,15.7],C1:[13.5,9.1,13.5,9.2,9.3,10.3]};
 const plots=[{t:'Brightness',d:'Lightness (L*) of each photo',a:M.L0,b:M.L1,lo:20,hi:90},{t:'Colourfulness',d:'Average colour strength (chroma) of each photo',a:M.C0,b:M.C1,lo:0,hi:30}];
 const sp=a=>Math.max(...a)-Math.min(...a);
 $('#plots').innerHTML=plots.map((p,j)=>`<div class="plot rv" style="--d:${j*.1}s" data-j="${j}"><h3>${p.t}</h3><p>${p.d}</p>
@@ -606,7 +606,7 @@ $$('.plot').forEach(el=>{io.observe(el);const p=plots[+el.dataset.j],pos=v=>clam
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.disconnect();setTimeout(()=>place(lb,p.b),500)}}),{threshold:.5}).observe(el)});
 
 /* deck: pinned frame, scenes change with scroll */
-const CITIES=[['Havana','sepia(.35) saturate(1.3) contrast(1.05)'],['Lisbon','sepia(.2) saturate(1.2) hue-rotate(-8deg) brightness(1.05)'],['Paris','saturate(.85) contrast(.95) brightness(1.06)'],['Tokyo','hue-rotate(10deg) saturate(1.1) contrast(1.1)'],['Berlin','grayscale(1) contrast(1.15)'],['Rio','saturate(1.6) contrast(1.1)']];
+const CITIES=[['Oslo','img/pr-oslo.jpg'],['Berlin','img/pr-berlin.jpg'],['New York','img/pr-newyork.jpg'],['Kodak Gold','img/pr-gold.jpg'],['Portra','img/pr-portra.jpg'],['Noir','img/pr-noir.jpg']];CITIES.forEach(([,u])=>{const i=new Image();i.src=u});
 $('#citybar').innerHTML=CITIES.map(([n])=>`<span>${n}</span>`).join('');
 $('#bgrid').innerHTML=N.map(n=>`<div><img src="img/p${n}-after.jpg" alt="" loading="lazy"></div>`).join('');
 $('#sgrid').innerHTML=N.map(n=>`<img src="img/p${n}-after.jpg" alt="" loading="lazy">`).join('');
@@ -616,7 +616,7 @@ const dots=$$('#ddots button');let cur=-1,tick=null;
 function scene(i){if(i===cur)return;cur=i;dts.forEach((d,k)=>d.classList.toggle('on',k===i));scs.forEach((c,k)=>{c.classList.toggle('on',k===i);if(k!==i)c.querySelectorAll('*').forEach(e=>{e.style.animation='none';e.offsetWidth;e.style.animation=''})});
   dots.forEach((d,k)=>d.setAttribute('aria-current',k===i));$('#dnum').textContent=String(i+1).padStart(2,'0');
   clearInterval(tick);let t=0;
-  if(i===1){const spans=$$('#citybar span'),run=()=>{const [n,f]=CITIES[t%CITIES.length];$('#cityimg').style.filter=f;spans.forEach((s,k)=>s.classList.toggle('on',k===t%CITIES.length));t++};run();if(!reduce)tick=setInterval(run,1100)}
+  if(i===1){const spans=$$('#citybar span'),run=()=>{const [n,f]=CITIES[t%CITIES.length];$('#cityimg').src=f;spans.forEach((s,k)=>s.classList.toggle('on',k===t%CITIES.length));t++};run();if(!reduce)tick=setInterval(run,1100)}
   if(i===4){const cells=$$('#bgrid div'),run=()=>{const one=t%2===1,pick=2;$('#ball').classList.toggle('on',!one);$('#bone').classList.toggle('on',one);cells.forEach((c,k)=>{c.classList.toggle('hit',one?k===pick:true);c.classList.toggle('dim',one&&k!==pick)});t++};run();if(!reduce)tick=setInterval(run,1700)}}
 function deck(){const r=dw.getBoundingClientRect(),tot=r.height-innerHeight,p=clamp(-r.top/tot);$('#dbar').style.transform=`scaleX(${p})`;scene(Math.min(DN-1,Math.floor(p*DN*.9999)))}
 addEventListener('scroll',()=>requestAnimationFrame(deck),{passive:true});addEventListener('resize',deck);deck();
